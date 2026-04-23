@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Fitness y Bienestar - UTP</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background-color: #f4f4f4; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #d32f2f; color: white; }
+    </style>
+</head>
+<body>
+    <h1>Panel de Rutinas - Fitness y Bienestar</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Duración (min)</th>
+            </tr>
+        </thead>
+        <tbody id="tabla-rutinas">
+            </tbody>
+    </table>
+
+    <script>
+        // JS para consumir la API de Spring Boot
+        fetch('/api/rutinas')
+            .then(response => response.json())
+            .then(data => {
+                const tabla = document.getElementById('tabla-rutinas');
+                data.forEach(rutina => {
+                    tabla.innerHTML += `
+                        <tr>
+                            <td>${rutina.nombre}</td>
+                            <td>${rutina.descripcion}</td>
+                            <td>${rutina.duracionMinutos}</td>
+                        </tr>`;
+                });
+            });
+    </script>
+</body>
+</html>
